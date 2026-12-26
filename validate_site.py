@@ -60,7 +60,7 @@ for page in pages:
         errors.append(f"{page.name}: missing title")
     if not parser.description:
         warnings.append(f"{page.name}: missing meta description")
-    expected_canonical = "https://universal-gaming.github.io/GTA-6-Guide/" + ("" if page.name == "index.html" else page.name)
+    expected_canonical = "https://gta6.universalgaming.us/" + ("" if page.name == "index.html" else page.name)
     if parser.canonicals != [expected_canonical]:
         errors.append(f"{page.name}: expected one correct canonical URL, got {parser.canonicals}")
     if parser.og_urls and parser.og_urls != [expected_canonical]:
@@ -96,15 +96,15 @@ try:
     if len(sitemap_urls) != len(set(sitemap_urls)):
         errors.append("sitemap.xml: duplicate URLs")
     for page in pages:
-        expected = "https://universal-gaming.github.io/GTA-6-Guide/" + ("" if page.name == "index.html" else page.name)
+        expected = "https://gta6.universalgaming.us/" + ("" if page.name == "index.html" else page.name)
         if expected not in sitemap_urls:
             warnings.append(f"sitemap.xml: {page.name} is not indexed")
     for url in sitemap_urls:
         parsed = urlsplit(url)
-        if parsed.netloc != "universal-gaming.github.io" or not parsed.path.startswith("/GTA-6-Guide/"):
+        if parsed.netloc != "gta6.universalgaming.us" or not parsed.path.startswith("/"):
             errors.append(f"sitemap.xml: unexpected site URL: {url}")
             continue
-        path = parsed.path.removeprefix("/GTA-6-Guide/") or "index.html"
+        path = parsed.path.removeprefix("/") or "index.html"
         if not (ROOT / path).exists():
             errors.append(f"sitemap.xml: URL does not resolve to a file: {url}")
 except Exception as exc:
